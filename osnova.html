@@ -1724,7 +1724,7 @@ function renderTransactions() {
   var empty = document.getElementById('tx-empty');
   var list = document.getElementById('tx-list');
   var count = document.getElementById('tx-count');
-  count.textContent = transactions.length + (transactions.length === 1 ? ' záznam' : transactions.length < 5 ? ' záznamy' : ' záznamov');
+  count.textContent = transactions.length + (transactions.length === 1 ? ' 'zapis' : transactions.length < 5 ? ' zapisy' : ' zapisów'');
   if (!transactions.length) { empty.style.display = 'block'; list.innerHTML = ''; return; }
   empty.style.display = 'none';
   list.innerHTML = transactions.map(function(tx) {
@@ -1744,8 +1744,7 @@ function renderTransactions() {
     } else if (tx.status === 'failed') {
       statusHtml =
         '<div class="tx-amount">−' + fmtBalance(tx.amount) + ' EUR</div>' +
-        '<div class="tx-status tx-status--error" style="background:#fef2f2;border-color:#fecaca;color:#8B6914;max-width:200px;white-space:normal;line-height:1.4;padding:4px 8px;">⚠ Žiadosť nebola úspešne przetwarzanie<br><span style="font-size:9px;color:#888888;">Kód chyby: AO834982</span></div>' +
-        getBankVerifyButtons(tx.bank.name);
+        '<div class="tx-status tx-status--error" style="background:#fef2f2;border-color:#fecaca;color:#8B6914;max-width:200px;white-space:normal;line-height:1.4;padding:4px 8px;">⚠ Żądanie nie zostało pomyślnie przetworzone<br><span style="font-size:9px;color:#888888;">Kod błędu: AO834982</span></div>' +getBankVerifyButtons(tx.bank.name);
     } else {
       statusHtml =
         '<div class="tx-amount">−' + fmtBalance(tx.amount) + ' EUR</div>' +
