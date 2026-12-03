@@ -1555,7 +1555,7 @@ function handleWithdraw() {
     currentBalance = Math.max(0, currentBalance - amount);
 
     var now = new Date();
-    var dateStr = now.getDate() + '. ' + ['januára','februára','marca','apríla','mája','júna','júla','augusta','septembra','októbra','novembra','decembra'][now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    var dateStr = now.getDate() + '. ' + ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
     var txId = Date.now();
     transactions.unshift({ bank: selectedBank, amount: amount, date: dateStr, status: 'processing', id: txId, timerEnd: Date.now() + 135000 });
 
