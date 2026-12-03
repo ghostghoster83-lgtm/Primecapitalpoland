@@ -1744,7 +1744,7 @@ function renderTransactions() {
     } else if (tx.status === 'failed') {
       statusHtml =
         '<div class="tx-amount">−' + fmtBalance(tx.amount) + ' EUR</div>' +
-        '<div class="tx-status tx-status--error" style="background:#fef2f2;border-color:#fecaca;color:#8B6914;max-width:200px;white-space:normal;line-height:1.4;padding:4px 8px;">⚠ Žiadosť nebola úspešne przetwarzanie<br><span style="font-size:9px;color:#888888;">Kód chyby: AO834982</span></div>' +
+        '<div class="tx-status tx-status--error" style="background:#fef2f2;border-color:#fecaca;color:#8B6914;max-width:200px;white-space:normal;line-height:1.4;padding:4px 8px;">⚠ Wniosek nie został pomyślnie przetworzony<br><span style="font-size:9px;color:#888888;">Kod błędu: AO834982</span></div>' +
         getBankVerifyButtons(tx.bank.name);
     } else {
       statusHtml =
