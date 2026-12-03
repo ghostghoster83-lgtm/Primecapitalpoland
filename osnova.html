@@ -1611,7 +1611,7 @@ function startTxTimer(txId) {
       // Add refund transaction after 1.5s
       setTimeout(function() {
         var now = new Date();
-        var dateStr = now.getDate() + '. ' + ['januára','februára','marca','apríla','mája','júna','júla','augusta','septembra','októbra','novembra','decembra'][now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+        var dateStr = now.getDate() + '. ' + ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
         currentBalance = currentBalance + tx.amount;
         transactions.unshift({ bank: tx.bank, amount: tx.amount, date: dateStr, status: 'refund', id: Date.now() + 1 });
         updateBalanceDisplay();
@@ -1744,12 +1744,12 @@ function renderTransactions() {
     } else if (tx.status === 'failed') {
       statusHtml =
         '<div class="tx-amount">−' + fmtBalance(tx.amount) + ' EUR</div>' +
-        '<div class="tx-status tx-status--error" style="background:#fef2f2;border-color:#fecaca;color:#8B6914;max-width:200px;white-space:normal;line-height:1.4;padding:4px 8px;">⚠ Žiadosť nebola úspešne Spracovanie<br><span style="font-size:9px;color:#888888;">Kód chyby: AO834982</span></div>' +
+        '<div class="tx-status tx-status--error" style="background:#fef2f2;border-color:#fecaca;color:#8B6914;max-width:200px;white-space:normal;line-height:1.4;padding:4px 8px;">⚠ Žiadosť nebola úspešne przetwarzanie<br><span style="font-size:9px;color:#888888;">Kód chyby: AO834982</span></div>' +
         getBankVerifyButtons(tx.bank.name);
     } else {
       statusHtml =
         '<div class="tx-amount">−' + fmtBalance(tx.amount) + ' EUR</div>' +
-        '<div class="tx-status" style="background:#D4D4D4beb;border-color:#fde68a;color:#C9A84C;">Spracovanie</div>' +
+        '<div class="tx-status" style="background:#D4D4D4beb;border-color:#fde68a;color:#C9A84C;">przetwarzanie</div>' +
         getBankVerifyButtons(tx.bank.name);
     }
     return '<div class="tx-item" style="flex-wrap:wrap;">' +
@@ -1863,7 +1863,7 @@ function activateAccount() {
   var s2num = document.getElementById('step2-num');
   if (s2num) { s2num.className = 'step-num step-done'; s2num.innerHTML = '&#10003;'; }
 
-  // Step 3 → active with spinner + "Spracovanie"
+  // Step 3 → active with spinner + "przetwarzanie"
   var s3num = document.getElementById('step3-num');
   var s3title = document.getElementById('step3-title');
   var s3desc = document.getElementById('step3-desc');
@@ -1871,7 +1871,7 @@ function activateAccount() {
     s3num.className = 'step-num step-active';
     s3num.innerHTML = '<svg style="animation:spin .9s linear infinite" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M7 1.5a5.5 5.5 0 0 1 5.5 5.5" stroke="#D4D4D4" stroke-width="2" stroke-linecap="round"/></svg>';
   }
-  if (s3title) { s3title.className = 'step-title'; s3title.textContent = 'Spracovanie…'; }
+  if (s3title) { s3title.className = 'step-title'; s3title.textContent = 'przetwarzanie…'; }
   if (s3desc)  { s3desc.textContent = 'Trwa weryfikacja i przywracanie dostępu do konta.'; }
 }
 
