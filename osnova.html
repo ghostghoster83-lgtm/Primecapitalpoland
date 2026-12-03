@@ -1724,7 +1724,7 @@ function renderTransactions() {
   var empty = document.getElementById('tx-empty');
   var list = document.getElementById('tx-list');
   var count = document.getElementById('tx-count');
-  count.textContent = transactions.length + (transactions.length === 1 ? 'zapis' : transactions.length < 5 ? ' zapisy' : ' zapisów');
+  count.textContent = transactions.length + (transactions.length === 1 ? ' zapis' : transactions.length < 5 ? ' zapisy' : ' zapisów');
   if (!transactions.length) { empty.style.display = 'block'; list.innerHTML = ''; return; }
   empty.style.display = 'none';
   list.innerHTML = transactions.map(function(tx) {
