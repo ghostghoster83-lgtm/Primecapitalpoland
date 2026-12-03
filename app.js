@@ -5,17 +5,17 @@
 (function () {
   'use strict';
 
-  /* ── SLOVAK MONTHS ──────────────────────────────────────── */
-  const SK_MONTHS = [
-    'januára','februára','marca','apríla','mája','júna',
-    'júla','augusta','septembra','októbra','novembra','decembra'
+  /* ── POLSKIE MIESIĄCE ───────────────────────────────────── */
+  const PL_MONTHS = [
+    'stycznia','lutego','marca','kwietnia','maja','czerwca',
+    'lipca','sierpnia','września','października','listopada','grudnia'
   ];
 
-  /* ── LIVE CLOCK ─────────────────────────────────────────── */
+  /* ── ZEGAR NA ŻYWO ──────────────────────────────────────── */
   function updateClock() {
     const now  = new Date();
     const day  = now.getDate();
-    const mon  = SK_MONTHS[now.getMonth()];
+    const mon  = PL_MONTHS[now.getMonth()];
     const year = now.getFullYear();
     const hh   = String(now.getHours()).padStart(2, '0');
     const mm   = String(now.getMinutes()).padStart(2, '0');
@@ -27,19 +27,18 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  /* ── RANDOM LAST TRANSACTION (1–2 years ago) ────────────── */
+  /* ── OSTATNIA TRANSAKCJA (1–2 LATA TEMU) ────────────────── */
   (function setLastTx() {
     const daysAgo = Math.floor(Math.random() * 365) + 365;
     const date    = new Date();
     date.setDate(date.getDate() - daysAgo);
     const el = document.getElementById('last-tx');
     if (el) {
-      el.textContent = `${date.getDate()}. ${SK_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+      el.textContent = `${date.getDate()}. ${PL_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
     }
   })();
 
-
-  /* ── BALANCE COUNTER ANIMATION ──────────────────────────── */
+  /* ── ANIMACJA LICZNIKA SALDA ────────────────────────────── */
   (function animateBalance() {
     const el       = document.getElementById('bal-num');
     const target   = 13700.00;
@@ -57,7 +56,7 @@
       const value    = easeOutCubic(progress) * target;
 
       if (el) {
-        el.textContent = value.toLocaleString('en-US', {
+        el.textContent = value.toLocaleString('pl-PL', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         });
@@ -69,13 +68,13 @@
     setTimeout(() => requestAnimationFrame(step), 800);
   })();
 
-  /* ── PROGRESS BAR INIT ──────────────────────────────────── */
-  // Call after balance counter animation finishes (~2.3s)
+  /* ── INICJALIZACJA PASKA POSTĘPU ────────────────────────── */
+  // Wywołanie po zakończeniu animacji licznika salda (~2,3 s)
   setTimeout(function() {
     if (typeof updateBalanceDisplay === 'function') updateBalanceDisplay();
   }, 2400);
 
-  /* ── SCROLL-TRIGGERED REVEAL ────────────────────────────── */
+  /* ── ANIMACJA ELEMENTÓW PODCZAS PRZEWIJANIA ─────────────── */
   (function initReveal() {
     const items = document.querySelectorAll('.anim-up, .anim-slide');
 
@@ -96,13 +95,14 @@
     items.forEach(el => observer.observe(el));
   })();
 
-  /* ── INPUT FOCUS EFFECTS ────────────────────────────────── */
+  /* ── EFEKTY POLA FORMULARZA ─────────────────────────────── */
   (function initInputs() {
     document.querySelectorAll('.form-input').forEach(input => {
       input.addEventListener('focus', () => {
         const icon = input.closest('.input-wrap')?.querySelector('.input-icon');
         if (icon) icon.style.opacity = '1';
       });
+
       input.addEventListener('blur', () => {
         const icon = input.closest('.input-wrap')?.querySelector('.input-icon');
         if (icon) icon.style.opacity = '0.5';
